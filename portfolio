@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umer Aatsam — One Studio. Concept to Installation.</title>
+<style>
+:root {
+  --black:   #070707;
+  --surface: #0c0c0c;
+  --panel:   #111111;
+  --panel2:  #161616;
+  --border:  #1c1c1c;
+  --border2: #242424;
+  --accent:  #00d4ff;
+  --accent2: #008faa;
+  --accent-dim: rgba(0,212,255,0.07);
+  --white:   #f0f0f0;
+  --muted:   #505050;
+  --dim:     #2a2a2a;
+  --text:    #c8c8c8;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);color:var(--text);
+  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{
+  position:fixed;width:8px;height:8px;
+  background:var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,background 0.2s;
+  box-shadow:0 0 10px var(--accent);
+}
+#cursor-ring{
+  position:fixed;width:32px;height:32px;
+  border:1px solid rgba(0,212,255,0.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s ease,width 0.2s,height 0.2s,opacity 0.2s;
+}
+body:hover #cursor{opacity:1}
+
+/* ── GRAIN OVERLAY ── */
+#grain{
+  position:fixed;inset:0;z-index:9990;pointer-events:none;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:128px 128px;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;
+  background:rgba(7,7,7,0.8);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--white);
+}
+.nav-logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:40px}
+.nav-link{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);transition:color 0.2s;
+  position:relative;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.nav-link:hover{color:var(--white)}
+.nav-link:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--accent2);
+  padding:9px 20px;border-radius:1px;
+  transition:background 0.2s,color 0.2s,box-shadow 0.2s;
+}
+.nav-cta:hover{
+  background:var(--accent);color:var(--black);
+  box-shadow:0 0 20px rgba(0,212,255,0.3);
+}
+
+/* ── HERO ── */
+#hero{
+  position:relative;height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  overflow:hidden;
+}
+#particle-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+}
+/* Blueprint grid */
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  pointer-events:none;
+}
+/* Corner marks */
+.c{position:absolute;width:20px;height:20px}
+.c-tl{top:88px;left:52px;border-top:1px solid var(--accent2);border-left:1px solid var(--accent2)}
+.c-tr{top:88px;right:52px;border-top:1px solid var(--accent2);border-right:1px solid var(--accent2)}
+.c-bl{bottom:52px;left:52px;border-bottom:1px solid var(--accent2);border-left:1px solid var(--accent2)}
+.c-br{bottom:52px;right:52px;border-bottom:1px solid var(--accent2);border-right:1px solid var(--accent2)}
+
+.hero-inner{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+}
+.hero-eyebrow{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:28px;
+  display:flex;align-items:center;gap:16px;opacity:0;
+  animation:fadeUp 0.8s 2.2s forwards;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;width:24px;height:1px;background:var(--accent2);
+}
+.hero-name{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:clamp(3.5rem,9vw,9rem);
+  font-weight:700;letter-spacing:-0.02em;line-height:0.9;
+  color:var(--white);
+  opacity:0;animation:fadeIn 0.01s 1.8s forwards;
+  position:relative;
+}
+.hero-name.glitch{animation:glitch 0.15s steps(2) forwards}
+@keyframes glitch{
+  0%{text-shadow:2px 0 #ff004c,-2px 0 var(--accent)}
+  25%{text-shadow:-2px 0 #ff004c,2px 0 var(--accent);transform:skewX(-1deg)}
+  50%{text-shadow:2px 2px #ff004c,-2px -2px var(--accent)}
+  75%{text-shadow:-1px 0 #ff004c,1px 0 var(--accent);transform:skewX(0.5deg)}
+  100%{text-shadow:none;transform:none}
+}
+.hero-tagline{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:clamp(0.7rem,1.8vw,1rem);
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--accent);margin-top:20px;
+  opacity:0;animation:fadeUp 0.8s 2.4s forwards;
+}
+.hero-sub{
+  font-size:0.9rem;color:var(--muted);margin-top:28px;max-width:400px;
+  opacity:0;animation:fadeUp 0.8s 2.6s forwards;
+  line-height:1.8;
+}
+.hero-creds{
+  display:flex;gap:0;margin-top:52px;
+  border:1px solid var(--border);
+  opacity:0;animation:fadeUp 0.8s 2.8s forwards;
+}
+.hero-cred{
+  padding:16px 28px;border-right:1px solid var(--border);
+  text-align:center;
+}
+.hero-cred:last-child{border-right:none}
+.cred-val{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.78rem;font-weight:600;color:var(--white);display:block;
+}
+.cred-key{
+  font-size:0.6rem;color:var(--muted);display:block;margin-top:3px;
+  letter-spacing:0.05em;
+}
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);opacity:0;animation:fadeUp 0.8s 3.2s forwards;
+}
+.scroll-line{
+  width:1px;height:40px;background:linear-gradient(var(--accent),transparent);
+  animation:scrollLine 2s 3.5s infinite;
+}
+@keyframes scrollLine{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+.status-badge{
+  position:absolute;top:96px;right:52px;
+  display:flex;align-items:center;gap:8px;
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);opacity:0;animation:fadeIn 1s 3s forwards;
+}
+.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 6px var(--accent);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.2}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── PROOF STRIP (horizontal scroll) ── */
+#proof{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;position:relative;
+}
+.proof-track{
+  display:flex;gap:0;
+  cursor:grab;user-select:none;
+}
+.proof-track:active{cursor:grabbing}
+.proof-item{
+  flex:0 0 38vw;position:relative;overflow:hidden;
+  border-right:1px solid var(--border);
+  background:var(--panel);
+}
+.proof-item:last-child{border-right:none}
+.proof-img{
+  aspect-ratio:4/3;
+  background:var(--panel);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;
+  transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.proof-item:hover .proof-img{transform:scale(1.03)}
+.ph-icon{font-size:2rem;opacity:0.12}
+.ph-text{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--dim);text-align:center;line-height:2.2;
+}
+.proof-overlay{
+  position:absolute;bottom:0;left:0;right:0;padding:24px 28px;
+  background:linear-gradient(transparent,rgba(7,7,7,0.96));
+  transform:translateY(8px);transition:transform 0.3s;
+}
+.proof-item:hover .proof-overlay{transform:none}
+.proof-tag{
+  position:absolute;top:16px;left:16px;
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--accent2);
+  padding:3px 9px;background:rgba(0,212,255,0.06);
+}
+.proof-title{font-size:1rem;font-weight:600;color:var(--white)}
+.proof-meta{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.58rem;letter-spacing:0.12em;color:var(--muted);margin-top:4px;
+}
+.proof-hint{
+  position:absolute;right:28px;bottom:28px;
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--dim);display:flex;align-items:center;gap:6px;
+}
+
+/* ── SECTION BASE ── */
+.section{padding:120px 52px}
+.section-head{
+  display:grid;grid-template-columns:140px 1fr;gap:52px;
+  align-items:start;margin-bottom:80px;
+}
+.section-num{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:6rem;font-weight:700;line-height:1;
+  color:var(--dim);letter-spacing:-0.05em;user-select:none;
+  transition:color 0.3s;
+}
+.section:hover .section-num{color:var(--border2)}
+.section-label{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:14px;display:block;
+}
+.section-title{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;
+  letter-spacing:-0.02em;line-height:1.1;color:var(--white);
+}
+/* Letter stagger */
+.section-title .char{
+  display:inline-block;opacity:0;transform:translateY(20px);
+  transition:opacity 0.4s,transform 0.4s;
+}
+.section-title.animate .char{opacity:1;transform:none}
+.section-desc{
+  font-size:0.9rem;color:var(--muted);line-height:1.85;
+  margin-top:16px;max-width:500px;
+}
+.section-service{
+  margin-top:20px;display:inline-flex;align-items:center;gap:8px;
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent2);
+}
+.section-service::before{content:'→'}
+
+/* ── 3D TILT CARDS ── */
+.tilt-card{
+  position:relative;overflow:hidden;
+  background:var(--panel);
+  transform-style:preserve-3d;
+  transition:box-shadow 0.3s;
+  border:1px solid var(--border);
+}
+.tilt-card:hover{
+  box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 0 1px var(--border2);
+}
+.tilt-card .card-shine{
+  position:absolute;inset:0;z-index:10;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 70%);
+  opacity:0;transition:opacity 0.3s;
+}
+.tilt-card:hover .card-shine{opacity:1}
+.tilt-card .card-layer-1{
+  position:absolute;inset:0;
+  border:1px solid rgba(0,212,255,0.08);
+  pointer-events:none;z-index:5;
+  transform:translateZ(8px);
+}
+.card-img{
+  aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;
+  background:var(--panel2);
+  overflow:hidden;
+}
+.card-bottom{
+  padding:20px 22px;
+  border-top:1px solid var(--border);
+  transform:translateZ(4px);
+}
+.card-step-label{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:5px;
+}
+.card-step-title{font-size:0.85rem;font-weight:600;color:var(--white)}
+
+/* Module 1 — fabrication flow */
+.fab-flow{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+}
+.artifact-pair{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;
+}
+.artifact-card{
+  position:relative;overflow:hidden;
+  background:var(--panel);aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  transition:border-color 0.3s;
+}
+.artifact-card:hover{border-color:var(--accent2)}
+.artifact-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 24px;
+  background:linear-gradient(transparent,rgba(7,7,7,0.97));
+  transform:translateY(6px);transition:transform 0.3s;
+}
+.artifact-card:hover .artifact-info{transform:none}
+.artifact-name{font-size:0.9rem;font-weight:600;color:var(--white)}
+.artifact-detail{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.57rem;letter-spacing:0.1em;color:var(--muted);margin-top:3px;
+}
+
+/* Module 2 — spatial */
+#spatial{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.spatial-layout{display:grid;grid-template-columns:2fr 1fr;gap:2px}
+.spatial-main{
+  aspect-ratio:16/9;background:var(--panel);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.spatial-right{display:flex;flex-direction:column;gap:2px}
+.spatial-thumb{
+  flex:1;background:var(--panel2);
+  display:flex;align-items:center;justify-content:center;
+  min-height:140px;
+}
+.install-list{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin-top:2px;border:1px solid var(--border);
+}
+.install-item{
+  padding:28px 28px;border-right:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.install-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.install-item:hover::before{transform:scaleX(1)}
+.install-item:hover{background:var(--panel)}
+.install-item:last-child{border-right:none}
+.install-num{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.57rem;letter-spacing:0.2em;color:var(--accent);
+}
+.install-name{font-size:1rem;font-weight:600;color:var(--white);margin-top:10px}
+.install-loc{font-size:0.78rem;color:var(--muted);margin-top:3px}
+.install-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tag{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--dim);border:1px solid var(--border);padding:3px 8px;
+  transition:color 0.2s,border-color 0.2s;
+}
+.install-item:hover .tag{color:var(--muted);border-color:var(--border2)}
+
+/* Module 3 — photography */
+.photo-hero{
+  background:#000;aspect-ratio:21/9;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);overflow:hidden;position:relative;
+}
+.photo-hero::after{
+  content:'LONG EXPOSURE · TOTAL DARKNESS · LIGHT SCULPTING';
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.3em;color:rgba(0,212,255,0.3);
+  white-space:nowrap;
+}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.photo-card{
+  aspect-ratio:1;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:#1e1e1e;text-align:center;line-height:2.5;
+  transition:border-color 0.3s;
+}
+.photo-card:hover{border-color:var(--accent2)}
+
+/* Module 4 — material */
+#material{border-top:1px solid var(--border)}
+.material-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.mat-q{
+  font-size:1.15rem;font-weight:700;color:var(--white);
+  line-height:1.55;margin-bottom:20px;
+}
+.mat-p{font-size:0.88rem;color:var(--muted);line-height:1.85}
+.spec-table{margin-top:32px;border:1px solid var(--border)}
+.spec-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.spec-row:hover{background:var(--panel)}
+.spec-row:last-child{border-bottom:none}
+.spec-k{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);
+}
+.spec-v{font-size:0.8rem;color:var(--white);font-weight:500}
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.process-img{
+  aspect-ratio:4/3;background:var(--panel);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--dim);text-align:center;line-height:2;
+}
+
+/* ── CAPABILITIES ── */
+#closing{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:120px 52px;
+}
+.cap-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);margin-top:64px;
+}
+.cap-col{padding:40px 36px;border-right:1px solid var(--border)}
+.cap-col:last-child{border-right:none}
+.cap-head{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:24px;
+  padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.cap-item{
+  font-size:0.85rem;color:var(--muted);
+  padding:8px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+  transition:color 0.2s,padding-left 0.2s;
+}
+.cap-item::before{content:'—';color:var(--dim);font-size:0.7rem;flex-shrink:0}
+.cap-item:hover{color:var(--white);padding-left:6px}
+.cap-item:last-child{border-bottom:none}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 52px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:20px;
+}
+.footer-brand{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);
+}
+.footer-brand em{color:var(--accent);font-style:normal}
+.footer-links{display:flex;gap:28px}
+.footer-link{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);transition:color 0.2s;
+  display:flex;align-items:center;gap:5px;
+}
+.footer-link:hover{color:var(--accent)}
+.footer-copy{
+  font-family:"SF Mono","Fira Code",Consolas,monospace;
+  font-size:0.56rem;letter-spacing:0.1em;color:var(--dim);
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+  #hero{padding:0}
+  .c-tr,.c-br{right:20px}.c-tl,.c-bl{left:20px}
+  .c-tl,.c-tr{top:72px}
+  .hero-creds{flex-direction:column;gap:0}
+  .hero-cred{border-right:none;border-bottom:1px solid var(--border)}
+  .hero-name{font-size:clamp(2.5rem,12vw,5rem)}
+  .section{padding:80px 20px}
+  .section-head{grid-template-columns:1fr;gap:16px}
+  .section-num{font-size:3.5rem}
+  .fab-flow{grid-template-columns:repeat(2,1fr)}
+  .artifact-pair{grid-template-columns:1fr}
+  .spatial-layout{grid-template-columns:1fr}
+  .install-list{grid-template-columns:1fr}
+  .install-item{border-right:none;border-bottom:1px solid var(--border)}
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .material-layout{grid-template-columns:1fr}
+  .cap-grid{grid-template-columns:1fr}
+  .cap-col{border-right:none;border-bottom:1px solid var(--border)}
+  footer{flex-direction:column;align-items:flex-start;padding:32px 20px}
+  .proof-item{flex:0 0 80vw}
+  body{cursor:auto}
+  #cursor,#cursor-ring{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  .dot{animation:none}
+  #particle-canvas{display:none}
+  .hero-name{opacity:1!important}
+  .hero-eyebrow,.hero-tagline,.hero-sub,.hero-creds,.hero-scroll,.status-badge{opacity:1!important;transform:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="grain"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">UMER<em>.</em>AATSAM</div>
+  <div class="nav-links">
+    <a href="#fabrication" class="nav-link">Fabrication</a>
+    <a href="#spatial" class="nav-link">Spatial</a>
+    <a href="#photography" class="nav-link">Photography</a>
+    <a href="#material" class="nav-link">Research</a>
+    <a href="#closing" class="nav-link">Studio</a>
+  </div>
+  <a href="mailto:hello@muralmagnet.com" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="c c-tl"></div>
+  <div class="c c-tr"></div>
+  <div class="c c-bl"></div>
+  <div class="c c-br"></div>
+
+  <div class="status-badge">
+    <span class="dot"></span>Available for projects — RWP / ISB
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Designer · Fabricator · Studio Founder</div>
+    <h1 class="hero-name" id="heroName">UMER AATSAM</h1>
+    <div class="hero-tagline">One Studio &nbsp;·&nbsp; Concept to Installation</div>
+    <p class="hero-sub">Physical fabrication and environmental design — from digital precision to full-scale built environments.</p>
+    <div class="hero-creds">
+      <div class="hero-cred">
+        <span class="cred-val">BS Design '26</span>
+        <span class="cred-key">Riphah International Univ.</span>
+      </div>
+      <div class="hero-cred">
+        <span class="cred-val">3.94 CGPA</span>
+        <span class="cred-key">Academic Standing</span>
+      </div>
+      <div class="hero-cred">
+        <span class="cred-val">Mural Magnet</span>
+        <span class="cred-key">Founder & Principal</span>
+      </div>
+      <div class="hero-cred">
+        <span class="cred-val">Dice Studio</span>
+        <span class="cred-key">Lead Designer</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<section id="proof">
+  <div class="proof-track" id="proofTrack">
+    <div class="proof-item tilt-card">
+      <div class="proof-img"><span class="ph-icon">🎯</span><span class="ph-text">Laser Tag Arena<br>Image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <span class="proof-tag">Completed · 2024</span>
+      <div class="proof-overlay">
+        <div class="proof-title">Laser Tag Arena</div>
+        <div class="proof-meta">Rawalpindi · Environmental Graphics · Full Spatial Installation</div>
+      </div>
+    </div>
+    <div class="proof-item tilt-card">
+      <div class="proof-img"><span class="ph-icon">🌊</span><span class="ph-text">Ocean Ride<br>Image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <span class="proof-tag">Completed · 2025</span>
+      <div class="proof-overlay">
+        <div class="proof-title">Ocean Ride</div>
+        <div class="proof-meta">Islamabad · Spatial Graphics · Immersive Environment</div>
+      </div>
+    </div>
+    <div class="proof-item tilt-card">
+      <div class="proof-img"><span class="ph-icon">☕</span><span class="ph-text">Coffee House<br>Image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <span class="proof-tag">Completed · 2026</span>
+      <div class="proof-overlay">
+        <div class="proof-title">Coffee House</div>
+        <div class="proof-meta">Islamabad · Brand Environment · Commercial Installation</div>
+      </div>
+    </div>
+    <div class="proof-item" style="flex:0 0 20vw;display:flex;align-items:center;justify-content:center;">
+      <div class="proof-hint">← Drag to explore</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 1: FABRICATION -->
+<section id="fabrication" class="section">
+  <div class="section-head reveal">
+    <div class="section-num">01</div>
+    <div>
+      <span class="section-label">Fabricated Exhibition Environments</span>
+      <h2 class="section-title" data-text="Automotive Artifacts">Automotive Artifacts</h2>
+      <p class="section-desc">Physical display pieces engineered for automotive showroom environments — bridging digital surface modeling with structural resin fabrication and spatial installation logic.</p>
+      <span class="section-service">Undergraduate Research Thesis — Riphah International University, 2026</span>
+    </div>
+  </div>
+
+  <div class="fab-flow reveal">
+    <div class="tilt-card">
+      <div class="card-img"><span class="ph-icon">✏️</span><span class="ph-text">Concept Sketch<br>Place image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <div class="card-bottom">
+        <div class="card-step-label">Step 01</div>
+        <div class="card-step-title">Concept Ideation</div>
+      </div>
+    </div>
+    <div class="tilt-card">
+      <div class="card-img"><span class="ph-icon">🖥️</span><span class="ph-text">3D Render<br>Place image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <div class="card-bottom">
+        <div class="card-step-label">Step 02</div>
+        <div class="card-step-title">Digital Modeling</div>
+      </div>
+    </div>
+    <div class="tilt-card">
+      <div class="card-img"><span class="ph-icon">🔧</span><span class="ph-text">Fabrication Process<br>Place image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <div class="card-bottom">
+        <div class="card-step-label">Step 03</div>
+        <div class="card-step-title">Physical Fabrication</div>
+      </div>
+    </div>
+    <div class="tilt-card">
+      <div class="card-img"><span class="ph-icon">🏆</span><span class="ph-text">Final Artifact<br>Place image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <div class="card-bottom">
+        <div class="card-step-label">Step 04</div>
+        <div class="card-step-title">Installed Piece</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="artifact-pair reveal">
+    <div class="artifact-card tilt-card">
+      <div class="card-img" style="aspect-ratio:16/9"><span class="ph-icon">🚙</span><span class="ph-text">Toyota LC 250 Diorama<br>Place hero image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <div class="artifact-info">
+        <div class="artifact-name">Toyota LC 250 Full 3D Diorama</div>
+        <div class="artifact-detail">Chrome pedestal · Granite base · UV-reactive resin · FYP Hero Piece</div>
+      </div>
+    </div>
+    <div class="artifact-card tilt-card">
+      <div class="card-img" style="aspect-ratio:16/9"><span class="ph-icon">🏎️</span><span class="ph-text">Audi RS6 Avant Artifact<br>Place image here</span></div>
+      <div class="card-shine"></div><div class="card-layer-1"></div>
+      <div class="artifact-info">
+        <div class="artifact-name">Audi RS6 Avant Mansory Hybrid</div>
+        <div class="artifact-detail">UV-reactive dual-state narrative · Composite resin · Rock canyon terrain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2: SPATIAL -->
+<section id="spatial" class="section">
+  <div class="section-head reveal">
+    <div class="section-num">02</div>
+    <div>
+      <span class="section-label">Spatial Graphics & Brand Environments</span>
+      <h2 class="section-title">Environmental Design</h2>
+      <p class="section-desc">Large-scale visual identity for commercial spaces — from vector brand systems to structural wall integration and full on-site installation.</p>
+      <span class="section-service">Mural Magnet — Rawalpindi / Islamabad</span>
+    </div>
+  </div>
+
+  <div class="spatial-layout reveal">
+    <div class="spatial-main tilt-card">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;aspect-ratio:16/9">
+        <span class="ph-icon" style="font-size:2.5rem">🎨</span>
+        <span class="ph-text">Hero Installation Image<br>Full-width shot here</span>
+      </div>
+      <div class="card-shine"></div>
+    </div>
+    <div class="spatial-right">
+      <div class="spatial-thumb tilt-card">
+        <span class="ph-text">Brand System / Logo<br>Image here</span>
+        <div class="card-shine"></div>
+      </div>
+      <div class="spatial-thumb tilt-card">
+        <span class="ph-text">3D Spatial Mockup<br>Image here</span>
+        <div class="card-shine"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="install-list reveal">
+    <div class="install-item">
+      <div class="install-num">INS — 001</div>
+      <div class="install-name">Laser Tag Arena</div>
+      <div class="install-loc">Rawalpindi · 2024</div>
+      <div class="install-tags">
+        <span class="tag">Environmental Graphics</span>
+        <span class="tag">Large Format</span>
+        <span class="tag">Spatial Design</span>
+      </div>
+    </div>
+    <div class="install-item">
+      <div class="install-num">INS — 002</div>
+      <div class="install-name">Ocean Ride</div>
+      <div class="install-loc">Islamabad · 2025</div>
+      <div class="install-tags">
+        <span class="tag">Mural</span>
+        <span class="tag">3D Elements</span>
+        <span class="tag">Brand Integration</span>
+      </div>
+    </div>
+    <div class="install-item">
+      <div class="install-num">INS — 003</div>
+      <div class="install-name">Coffee House</div>
+      <div class="install-loc">Islamabad · 2026</div>
+      <div class="install-tags">
+        <span class="tag">Brand Environment</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Wall Graphics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3: PHOTOGRAPHY -->
+<section id="photography" class="section" style="background:var(--black)">
+  <div class="section-head reveal">
+    <div class="section-num">03</div>
+    <div>
+      <span class="section-label">Visual Documentation & Light Work</span>
+      <h2 class="section-title">Light Sculpting</h2>
+      <p class="section-desc">Product and spatial photography using controlled long-exposure in total darkness. Light paths are manually sculpted around physical forms — isolating curves, resin depths, and mechanical detail in negative space.</p>
+      <span class="section-service">Available as standalone documentation service</span>
+    </div>
+  </div>
+
+  <div class="photo-hero reveal">
+    <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;opacity:0.2">
+      <span style="font-size:3rem">💡</span>
+      <span class="ph-text">Hero Light Painting Image<br>Full-width · Pure black background</span>
+    </div>
+  </div>
+
+  <div class="photo-grid reveal">
+    <div class="photo-card tilt-card">Form Study 01<br>Light Painting<div class="card-shine"></div></div>
+    <div class="photo-card tilt-card">Form Study 02<br>Automotive Detail<div class="card-shine"></div></div>
+    <div class="photo-card tilt-card">Form Study 03<br>Resin Surface<div class="card-shine"></div></div>
+  </div>
+</section>
+
+<!-- MODULE 4: MATERIAL -->
+<section id="material" class="section">
+  <div class="section-head reveal">
+    <div class="section-num">04</div>
+    <div>
+      <span class="section-label">Material Science & Fabrication Research</span>
+      <h2 class="section-title">Polymer Research</h2>
+      <p class="section-desc">Structural experiments using resin polymer systems on flexible substrates — converting organic, low-rigidity matrices into load-bearing products through composite layering and controlled cure cycles.</p>
+    </div>
+  </div>
+
+  <div class="material-layout reveal">
+    <div>
+      <p class="mat-q">How do you give structural rigidity to a completely flexible medium without destroying its inherent geometry?</p>
+      <p class="mat-p">This research explores the threshold at which polymer impregnation converts textile structures from flexible to rigid — preserving surface texture, form memory, and detail. Output: functional homeware with documented durability thresholds and chemical formulation data.</p>
+      <div class="spec-table">
+        <div class="spec-row"><span class="spec-k">Substrate</span><span class="spec-v">Textile matrix (variable weave)</span></div>
+        <div class="spec-row"><span class="spec-k">System</span><span class="spec-v">Two-part polyurethane resin</span></div>
+        <div class="spec-row"><span class="spec-k">Method</span><span class="spec-v">Composite impregnation + surface layering</span></div>
+        <div class="spec-row"><span class="spec-k">Output</span><span class="spec-v">Rigid functional homeware</span></div>
+        <div class="spec-row"><span class="spec-k">Status</span><span class="spec-v">Thesis research — 2026</span></div>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="process-img">Resin Application<br>Process Shot 01</div>
+      <div class="process-img">Curing Phase<br>Process Shot 02</div>
+      <div class="process-img">Final Product 01</div>
+      <div class="process-img">Final Product 02</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="closing">
+  <span class="section-label">Studio Capabilities</span>
+  <h2 class="section-title reveal" style="font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--white);margin-top:14px">What We Build.<br>How We Build It.</h2>
+  <div class="cap-grid reveal">
+    <div class="cap-col">
+      <div class="cap-head">We Build</div>
+      <div class="cap-item">Murals & Wall Graphics</div>
+      <div class="cap-item">Resin Art & 3D Artifacts</div>
+      <div class="cap-item">Exhibition Display Pieces</div>
+      <div class="cap-item">Environmental Graphics</div>
+      <div class="cap-item">Brand Environments</div>
+      <div class="cap-item">Spatial Installations</div>
+    </div>
+    <div class="cap-col">
+      <div class="cap-head">We Use</div>
+      <div class="cap-item">Cinema 4D · Blender</div>
+      <div class="cap-item">Fusion 360 · Nomad Sculpt</div>
+      <div class="cap-item">Resin Casting Systems</div>
+      <div class="cap-item">PU Foam Fabrication</div>
+      <div class="cap-item">Composite Lamination</div>
+      <div class="cap-item">Long-Exposure Photography</div>
+    </div>
+    <div class="cap-col">
+      <div class="cap-head">Completed Work</div>
+      <div class="cap-item">Laser Tag Arena — 2024</div>
+      <div class="cap-item">Ocean Ride — 2025</div>
+      <div class="cap-item">Coffee House — 2026</div>
+      <div class="cap-item">FYP Exhibition — 2026</div>
+      <div class="cap-item" style="color:var(--accent);border-color:transparent">Project range: PKR 50K – 200K+</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">UMER<em>.</em>AATSAM — MURAL MAGNET</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/muralmagnet" class="footer-link">↗ Instagram</a>
+    <a href="https://wa.me/923000000000" class="footer-link">↗ WhatsApp</a>
+    <a href="mailto:hello@muralmagnet.com" class="footer-link">↗ Email</a>
+  </div>
+  <div class="footer-copy">© 2026 Mural Magnet · Rawalpindi / Islamabad</div>
+</footer>
+
+<script>
+/* ── CUSTOM CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.tilt-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.width='48px';ring.style.height='48px';ring.style.opacity='0.5';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.width='32px';ring.style.height='32px';ring.style.opacity='1';
+  });
+});
+
+/* ── PARTICLE HERO ── */
+(function(){
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W,H,particles=[],textPixels=[],settled=false,frame=0;
+
+  function resize(){
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',()=>{resize();init()});
+
+  function getTextPixels(){
+    const offCanvas=document.createElement('canvas');
+    offCanvas.width=W;offCanvas.height=H;
+    const offCtx=offCanvas.getContext('2d');
+    const fontSize=Math.min(W*0.11,120);
+    offCtx.fillStyle='#fff';
+    offCtx.font=`700 ${fontSize}px "SF Mono","Fira Code",Consolas,monospace`;
+    offCtx.textAlign='center';
+    offCtx.textBaseline='middle';
+    offCtx.fillText('UMER AATSAM',W/2,H/2);
+    const data=offCtx.getImageData(0,0,W,H).data;
+    const pts=[];
+    const step=5;
+    for(let y=0;y<H;y+=step){
+      for(let x=0;x<W;x+=step){
+        if(data[(y*W+x)*4+3]>128) pts.push({x,y});
+      }
+    }
+    return pts;
+  }
+
+  class Particle{
+    constructor(target){
+      this.tx=target.x;this.ty=target.y;
+      this.x=Math.random()*W;
+      this.y=Math.random()*H;
+      this.vx=(Math.random()-0.5)*12;
+      this.vy=(Math.random()-0.5)*12;
+      this.size=Math.random()*1.5+0.8;
+      this.alpha=0;
+      this.settling=false;
+      this.settled=false;
+      this.delay=Math.random()*60;
+      this.speed=0.04+Math.random()*0.04;
+    }
+    update(f){
+      if(f<this.delay) return;
+      this.alpha=Math.min(1,this.alpha+0.04);
+      if(!this.settled){
+        const dx=this.tx-this.x,dy=this.ty-this.y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<1.5){this.settled=true;this.x=this.tx;this.y=this.ty}
+        else{
+          this.vx+=dx*this.speed;
+          this.vy+=dy*this.speed;
+          this.vx*=0.82;this.vy*=0.82;
+          this.x+=this.vx;this.y+=this.vy;
+        }
+      }
+    }
+    draw(){
+      ctx.globalAlpha=this.alpha;
+      ctx.fillStyle='#00d4ff';
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  function init(){
+    textPixels=getTextPixels();
+    particles=[];
+    // Sample pixels for particles
+    const count=Math.min(textPixels.length,1800);
+    const step=Math.max(1,Math.floor(textPixels.length/count));
+    for(let i=0;i<textPixels.length;i+=step){
+      particles.push(new Particle(textPixels[i]));
+    }
+    settled=false;frame=0;
+  }
+
+  let glitchTimer=0;
+  const nameEl=document.getElementById('heroName');
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    frame++;
+    let allSettled=true;
+    for(const p of particles){
+      p.update(frame);
+      p.draw();
+      if(!p.settled) allSettled=false;
+    }
+    ctx.globalAlpha=1;
+
+    // Once all settled, fade canvas out and show CSS text
+    if(allSettled&&!settled){
+      settled=true;
+      nameEl.style.opacity='1';
+      setTimeout(()=>{
+        canvas.style.transition='opacity 0.8s';
+        canvas.style.opacity='0';
+      },200);
+    }
+
+    // Periodic glitch on name
+    glitchTimer++;
+    if(glitchTimer>180&&settled){
+      glitchTimer=0;
+      nameEl.classList.add('glitch');
+      setTimeout(()=>nameEl.classList.remove('glitch'),150);
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  // Small delay to let fonts load
+  setTimeout(()=>{init();loop();},400);
+})();
+
+/* ── 3D TILT CARDS ── */
+document.querySelectorAll('.tilt-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.02)`;
+    const shine=card.querySelector('.card-shine');
+    if(shine) shine.style.background=`radial-gradient(circle at ${e.clientX-r.left}px ${e.clientY-r.top}px, rgba(255,255,255,0.06) 0%, transparent 60%)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)';
+    card.style.transition='transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+    setTimeout(()=>card.style.transition='',500);
+  });
+  card.addEventListener('mouseenter',()=>{
+    card.style.transition='none';
+  });
+});
+
+/* ── HORIZONTAL DRAG SCROLL (Proof strip) ── */
+(function(){
+  const track=document.getElementById('proofTrack');
+  if(!track) return;
+  let isDown=false,startX=0,scrollLeft=0;
+  track.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-track.offsetLeft;scrollLeft=track.scrollLeft});
+  track.addEventListener('mouseleave',()=>isDown=false);
+  track.addEventListener('mouseup',()=>isDown=false);
+  track.addEventListener('mousemove',e=>{
+    if(!isDown) return;
+    e.preventDefault();
+    const x=e.pageX-track.offsetLeft;
+    track.scrollLeft=scrollLeft-(x-startX)*1.2;
+  });
+  // Make it scrollable
+  track.style.overflowX='auto';
+  track.style.scrollbarWidth='none';
+  track.style.display='flex';
+})();
+
+/* ── SECTION TITLE LETTER STAGGER ── */
+document.querySelectorAll('.section-title').forEach(el=>{
+  const text=el.textContent;
+  el.innerHTML=text.split('').map(c=>
+    c===' '?'<span class="char">&nbsp;</span>':`<span class="char">${c}</span>`
+  ).join('');
+});
+
+/* ── SCROLL REVEAL + LETTER ANIMATE ── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Stagger letters in title
+      const title=e.target.querySelector('.section-title')||
+        (e.target.classList.contains('section-title')?e.target:null);
+      if(title){
+        title.classList.add('animate');
+        const chars=title.querySelectorAll('.char');
+        chars.forEach((c,i)=>{
+          c.style.transitionDelay=`${i*0.025}s`;
+        });
+      }
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ── NAV MAGNETIC LINKS ── */
+document.querySelectorAll('.nav-link').forEach(link=>{
+  link.addEventListener('mousemove',e=>{
+    const r=link.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*0.25;
+    const y=(e.clientY-r.top-r.height/2)*0.25;
+    link.style.transform=`translate(${x}px,${y}px)`;
+  });
+  link.addEventListener('mouseleave',()=>{
+    link.style.transform='';
+    link.style.transition='transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94)';
+    setTimeout(()=>link.style.transition='',400);
+  });
+});
+
+/* ── NAV ACTIVE ON SCROLL ── */
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-160) cur=s.id});
+  navLinks.forEach(a=>{
+    const active=a.getAttribute('href')==='#'+cur;
+    a.style.color=active?'var(--white)':'';
+  });
+},{ passive:true });
+</script>
+</body>
+</html>
